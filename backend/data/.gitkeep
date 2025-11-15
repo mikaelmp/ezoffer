@@ -1,0 +1,4 @@
+# Data directory for mock database
+# This directory stores JSON files used by the mock database during development
+
+# The actual data files are gitignored to prevent committing sensitive test data

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZOffer</title>
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <div class="sidebar-container">
+        <!-- Header -->
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">EZOffer</h1>
+            <button id="closeBtn" class="close-btn" title="Close sidebar">&times;</button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="upload">Upload</button>
+            <button class="nav-btn" data-page="autofill">Autofill</button>
+            <button class="nav-btn" data-page="resumes">Resumes</button>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="sidebar-content">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <div class="content-header">
+                    <h2>Dashboard</h2>
+                    <button id="refreshBtn" class="refresh-btn" title="Refresh data">↻</button>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+
+                <div id="homeContent" class="hidden">
+                    <!-- User Info -->
+                    <div class="user-card">
+                        <img id="userPicture" src="" alt="User" class="user-picture">
+                        <div class="user-info">
+                            <h3 id="userName">-</h3>
+                            <p id="userEmail" class="user-email">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="jobsApplied">0</div>
+                            <div class="stat-label">Applied</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="jobsSaved">0</div>
+                            <div class="stat-label">Saved</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="resumesCount">0</div>
+                            <div class="stat-label">Resumes</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Jobs -->
+                    <div class="section">
+                        <h3>Recent Jobs</h3>
+                        <div id="recentJobsList" class="job-list">
+                            <!-- Jobs will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Resumes -->
+                    <div class="section">
+                        <h3>Resumes</h3>
+                        <div id="resumesList" class="resume-list">
+                            <!-- Resumes will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message hidden">
+                    <p id="errorText"></p>
+                </div>
+            </div>
+
+            <!-- Upload Resume Page -->
+            <div id="uploadPage" class="page">
+                <div class="content-header">
+                    <h2>Upload Resume</h2>
+                </div>
+
+                <div class="upload-container">
+                    <p class="upload-description">
+                        Upload your resume to enable smart autofill across all job applications.
+                    </p>
+
+                    <!-- File Upload Area -->
+                    <div id="dropZone" class="drop-zone">
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="drop-zone-text">Drag & drop your resume here</p>
+                        <p class="drop-zone-subtext">or</p>
+                        <button id="browseBtn" class="browse-btn">Browse Files</button>
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                        <p class="file-format-text">PDF only</p>
+                    </div>
+
+                    <!-- Upload Progress -->
+                    <div id="uploadProgress" class="upload-progress hidden">
+                        <div class="progress-header">
+                            <span id="uploadFileName">resume.pdf</span>
+                            <span id="uploadStatus">Parsing...</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="uploadMessage" class="upload-message"></p>
+                    </div>
+
+                    <!-- Upload Success -->
+                    <div id="uploadSuccess" class="upload-success hidden">
+                        <svg class="success-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="22 4 12 14.01 9 11.01" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3>Resume Uploaded!</h3>
+                        <p id="successMessage">Your resume has been processed successfully.</p>
+                        <div id="extractedInfo" class="extracted-info">
+                            <!-- Extracted info will be shown here -->
+                        </div>
+                        <button id="uploadAnotherBtn" class="upload-another-btn">Upload Another Resume</button>
+                    </div>
+
+                    <!-- Upload Error -->
+                    <div id="uploadError" class="upload-error hidden">
+                        <p id="uploadErrorText"></p>
+                        <button id="retryBtn" class="retry-btn">Try Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autofill Page -->
+            <div id="autofillPage" class="page">
+                <div class="content-header">
+                    <h2>Autofill</h2>
+                </div>
+
+                <div class="autofill-container">
+                    <p class="autofill-description">
+                        Automatically fill job application forms with your information.
+                    </p>
+
+                    <!-- Resume Selection -->
+                    <div class="form-group">
+                        <label for="resumeSelect">Select Resume:</label>
+                        <select id="resumeSelect" class="resume-select">
+                            <option value="">Loading resumes...</option>
+                        </select>
+                    </div>
+
+                    <button id="autofillBtn" class="autofill-btn" disabled>
+                        Detect & Autofill Fields
+                    </button>
+
+                    <div id="autofillSpinner" class="loading-spinner hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing form fields...</p>
+                    </div>
+
+                    <!-- Autofill Results -->
+                    <div id="autofillResults" class="autofill-results hidden">
+                        <h3>Fields to Fill</h3>
+                        <div id="filledFieldsList" class="filled-fields-list">
+                            <!-- Filled fields will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Page (Placeholder) -->
+            <div id="jobsPage" class="page">
+                <div class="content-header">
+                    <h2>Jobs</h2>
+                </div>
+                <p class="placeholder-text">Jobs management coming soon...</p>
+            </div>
+
+            <!-- Resumes Page (Placeholder) -->
+            <div id="resumesPage" class="page">
+                <div class="content-header">
+                    <h2>Resumes</h2>
+                </div>
+                <p class="placeholder-text">Resume management coming soon...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="sidebar.js"></script>
+</body>
+</html>

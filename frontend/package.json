@@ -1,0 +1,27 @@
+{
+  "name": "ezoffer-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to help manage and autofill job applications",
+  "scripts": {
+    "build:dev": "webpack --env development",
+    "build:staging": "webpack --env staging",
+    "build:prod": "webpack --env production",
+    "watch": "webpack --watch --env development"
+  },
+  "keywords": [
+    "chrome-extension",
+    "job-application",
+    "autofill"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "copy-webpack-plugin": "^11.0.0",
+    "sharp": "^0.34.5",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.4.394"
+  }
+}

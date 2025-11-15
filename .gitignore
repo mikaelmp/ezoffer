@@ -1,0 +1,34 @@
+# Root .gitignore for ezoffer project
+
+# Backend
+backend/config/config.local.yaml
+backend/data/*.json
+!backend/data/.gitkeep
+backend/server
+backend/main
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/*.zip
+frontend/*.crx
+frontend/*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local

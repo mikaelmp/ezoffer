@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineer Application - TechCorp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .job-description {
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .job-description h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .job-description h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .job-description ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .form-section, .job-description {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Senior Software Engineer</h1>
+            <p>TechCorp Innovation Labs • San Francisco, CA • Full-time</p>
+        </div>
+
+        <div class="job-description">
+            <h2>About the Role</h2>
+            <p>We're looking for a passionate Senior Software Engineer to join our fast-growing team. You'll be working on cutting-edge distributed systems that process billions of requests daily, building features that directly impact millions of users worldwide.</p>
+
+            <h3>What You'll Do</h3>
+            <ul>
+                <li>Design and implement scalable microservices architecture</li>
+                <li>Lead technical discussions and mentor junior engineers</li>
+                <li>Collaborate with product managers to define feature requirements</li>
+                <li>Write clean, maintainable code with comprehensive test coverage</li>
+                <li>Optimize system performance and reduce latency</li>
+                <li>Participate in on-call rotations and incident response</li>
+            </ul>
+
+            <h3>Requirements</h3>
+            <ul>
+                <li>5+ years of software engineering experience</li>
+                <li>Strong proficiency in Python, Java, or Go</li>
+                <li>Experience with cloud platforms (AWS, GCP, or Azure)</li>
+                <li>Solid understanding of distributed systems and databases</li>
+                <li>Bachelor's degree in Computer Science or related field</li>
+                <li>Excellent problem-solving and communication skills</li>
+            </ul>
+
+            <h3>Nice to Have</h3>
+            <ul>
+                <li>Experience with Kubernetes and containerization</li>
+                <li>Familiarity with machine learning or data engineering</li>
+                <li>Open source contributions</li>
+                <li>Master's degree in Computer Science</li>
+            </ul>
+
+            <h3>What We Offer</h3>
+            <ul>
+                <li>Competitive salary: $180,000 - $250,000 + equity</li>
+                <li>Comprehensive health, dental, and vision insurance</li>
+                <li>Unlimited PTO and flexible work arrangements</li>
+                <li>$5,000 annual learning & development budget</li>
+                <li>Latest tech equipment and home office setup</li>
+                <li>401(k) matching and stock options</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h2 class="section-title">📝 Application Form</h2>
+            
+            <form id="applicationForm">
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" name="address">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="zipcode">ZIP Code</label>
+                        <input type="text" id="zipcode" name="zipcode">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country">
+                    </div>
+                </div>
+
+                <!-- Professional Links -->
+                <h2 class="section-title">🔗 Professional Links</h2>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="github">GitHub Profile</label>
+                        <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">Portfolio Website</label>
+                    <input type="url" id="portfolio" name="portfolio" placeholder="https://yourportfolio.com">
+                </div>
+
+                <!-- Education -->
+                <h2 class="section-title">🎓 Education</h2>
+
+                <div class="form-group">
+                    <label for="university">University/College <span class="required">*</span></label>
+                    <input type="text" id="university" name="university" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="degree">Degree <span class="required">*</span></label>
+                        <select id="degree" name="degree" required>
+                            <option value="">Select degree</option>
+                            <option value="Bachelor's">Bachelor's</option>
+                            <option value="Master's">Master's</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Associate">Associate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">Major/Field of Study <span class="required">*</span></label>
+                        <input type="text" id="major" name="major" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="graduationYear">Graduation Year</label>
+                        <input type="text" id="graduationYear" name="graduationYear" placeholder="YYYY">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gpa">GPA (Optional)</label>
+                        <input type="text" id="gpa" name="gpa" placeholder="3.8">
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <h2 class="section-title">💼 Work Experience</h2>
+
+                <div class="form-group">
+                    <label for="currentCompany">Current/Most Recent Company <span class="required">*</span></label>
+                    <input type="text" id="currentCompany" name="currentCompany" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentTitle">Current/Most Recent Job Title <span class="required">*</span></label>
+                    <input type="text" id="currentTitle" name="currentTitle" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" name="startDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">End Date (or "Present")</label>
+                        <input type="text" id="endDate" name="endDate" placeholder="Present">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="responsibilities">Key Responsibilities & Achievements</label>
+                    <textarea id="responsibilities" name="responsibilities" rows="4" placeholder="Describe your main responsibilities and notable achievements..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="yearsExperience">Total Years of Experience <span class="required">*</span></label>
+                    <select id="yearsExperience" name="yearsExperience" required>
+                        <option value="">Select range</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="6-10">6-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+
+                <!-- Skills & Expertise -->
+                <h2 class="section-title">⚡ Skills & Expertise</h2>
+
+                <div class="form-group">
+                    <label for="programmingLanguages">Programming Languages <span class="required">*</span></label>
+                    <input type="text" id="programmingLanguages" name="programmingLanguages" placeholder="e.g., Python, Java, JavaScript, Go" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="frameworks">Frameworks & Technologies</label>
+                    <input type="text" id="frameworks" name="frameworks" placeholder="e.g., React, Django, Spring Boot, Kubernetes">
+                </div>
+
+                <div class="form-group">
+                    <label for="databases">Databases</label>
+                    <input type="text" id="databases" name="databases" placeholder="e.g., PostgreSQL, MongoDB, Redis">
+                </div>
+
+                <div class="form-group">
+                    <label for="cloudPlatforms">Cloud Platforms</label>
+                    <input type="text" id="cloudPlatforms" name="cloudPlatforms" placeholder="e.g., AWS, GCP, Azure">
+                </div>
+
+                <!-- Additional Information -->
+                <h2 class="section-title">📄 Additional Information</h2>
+
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" name="coverLetter" rows="6" placeholder="Tell us why you're interested in this position and what makes you a great fit..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="referralSource">How did you hear about this position?</label>
+                    <select id="referralSource" name="referralSource">
+                        <option value="">Select source</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="indeed">Indeed</option>
+                        <option value="company-website">Company Website</option>
+                        <option value="referral">Employee Referral</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">Earliest Start Date</label>
+                    <input type="date" id="availability" name="availability">
+                </div>
+
+                <div class="form-group">
+                    <label for="salaryExpectation">Salary Expectation (Annual)</label>
+                    <input type="text" id="salaryExpectation" name="salaryExpectation" placeholder="e.g., $180,000">
+                </div>
+
+                <div class="form-group">
+                    <label for="sponsorship">Do you require visa sponsorship?</label>
+                    <select id="sponsorship" name="sponsorship">
+                        <option value="">Select option</option>
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                        <option value="maybe">Currently have authorization, but may need renewal</option>
+                    </select>
+                </div>
+
+                <button type="submit">Submit Application 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application submitted successfully! 🎉\n\nIn a real application, this would send your data to the server.');
+        });
+    </script>
+</body>
+</html>

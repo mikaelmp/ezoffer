@@ -1,0 +1,19 @@
+# Example configuration for local development
+# Copy this file to config.local.yaml and fill in your actual values
+
+database:
+  password: "your_postgres_password_here"
+
+auth:
+  google_client_id: "your_client_id.apps.googleusercontent.com"
+  google_client_secret: "your_google_client_secret"
+  session_secret: "generate_with_openssl_rand_-base64_64"
+
+logging:
+  level: "debug"
+  format: "text"
+
+cors:
+  allowed_origins:
+    - "http://localhost:3000"
+    - "chrome-extension://your_extension_id_here"

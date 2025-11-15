@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 30s
+
+database:
+  driver: "postgres"
+  host: "${POSTGRES_HOST:localhost}"
+  port: 5432
+  database: "${POSTGRES_DB:ezoffer}"
+  user: "${POSTGRES_USER:postgres}"
+  password: "${POSTGRES_PASSWORD}"
+  ssl_mode: "${POSTGRES_SSL_MODE:disable}"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+
+auth:
+  google_client_id: "${GOOGLE_CLIENT_ID}"
+  google_client_secret: "${GOOGLE_CLIENT_SECRET}"
+  session_duration: 168h  # 7 days
+  session_secret: "${SESSION_SECRET}"
+
+cors:
+  allowed_origins:
+    - "http://localhost:3000"
+    - "chrome-extension://${CHROME_EXTENSION_ID}"
+  allowed_methods:
+    - GET
+    - POST
+    - PATCH
+    - DELETE
+    - OPTIONS
+  allowed_headers:
+    - Content-Type
+    - Authorization
+  max_age: 86400
+
+logging:
+  level: "${LOG_LEVEL:info}"
+  format: "${LOG_FORMAT:json}"
+  output: "${LOG_OUTPUT:stdout}"
+
+rate_limiting:
+  enabled: true
+  default_rpm: 100
+  autofill_rpm: 20
+  auth_rpm: 10
